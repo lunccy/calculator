@@ -1,0 +1,101 @@
+/* 1. Сброс стилей */
+* {
+  box-sizing: border-box; /* Ширина элемента включает внутренние отступы и рамки */
+  margin: 0;              /* Убираем стандартные отступы у всех элементов */
+  padding: 0;             /* Убираем стандартные внутренние отступы */
+}
+
+/* 2. Общий фон страницы */
+body {
+  display: flex;               /* Включаем флексбокс для центрирования */
+  justify-content: center;     /* Центрируем по горизонтали */
+  align-items: center;         /* Центрируем по вертикали */
+  min-height: 100vh;           /* Высота минимум на весь экран (100% высоты окна) */
+  background-color: #1e1e1e;   /* Тёмно-серый фон, как в VS Code */
+  font-family: Arial, sans-serif;
+}
+
+/* 3. Корпус калькулятора */
+.calculator {
+  background-color: #2d2d2d;   /* Светлее фона страницы */
+  padding: 20px;               /* Внутренние отступы, чтобы кнопки не прилипали к краям */
+  border-radius: 10px;         /* Скруглённые углы */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Тень для объёма */
+  width: 320px;                /* Фиксированная ширина */
+}
+
+/* 4. Экран калькулятора */
+.display {
+  width: 100%;                 /* На всю ширину корпуса */
+  height: 60px;                /* Высота */
+  background-color: #1a1a1a;   /* Почти чёрный фон */
+  color: #ffffff;              /* Белый текст */
+  font-size: 32px;             /* Крупный шрифт */
+  text-align: right;           /* Текст прижат вправо (как на калькуляторе) */
+  padding: 10px;               /* Отступы внутри поля */
+  border: none;                /* Убираем рамку */
+  border-radius: 5px;          /* Скругляем */
+  margin-bottom: 20px;         /* Отступ снизу до кнопок */
+  outline: none;               /* Убираем подсветку при клике */
+}
+
+/* 5. Сетка кнопок */
+.buttons {
+  display: grid;               /* Включаем CSS Grid */
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки, каждая 1 доля (равные) */
+  gap: 10px;                   /* Расстояние между кнопками */
+}
+
+/* 6. Общий вид всех кнопок */
+button {
+  height: 60px;
+  font-size: 24px;
+  border: none;
+  border-radius: 5px;          /* Скруглённые */
+  cursor: pointer;             /* Курсор в виде руки при наведении */
+  background-color: #3d3d3d;   /* Тёмно-серый (по умолчанию) */
+  color: #ffffff;
+  transition: background-color 0.2s; /* Плавная смена цвета за 0.2 секунды */
+}
+
+/* 7. Эффект при наведении (hover) */
+button:hover {
+  background-color: #4d4d4d; /* Становится светлее */
+}
+
+/* 8. Эффект при нажатии (active) */
+button:active {
+  background-color: #5d5d5d; /* Ещё светлее при клике */
+}
+
+/* 9. Специальные цвета для кнопок с data-action */
+/* Кнопки C и удаления — красные */
+button[data-action="clear"],
+button[data-action="delete"] {
+  background-color: #d9534f;
+}
+button[data-action="clear"]:hover,
+button[data-action="delete"]:hover {
+  background-color: #c9302c;
+}
+
+/* Кнопки операторов (+, -, *, /) — оранжевые */
+button[data-action="operator"] {
+  background-color: #f0ad4e;
+}
+button[data-action="operator"]:hover {
+  background-color: #ec971f;
+}
+
+/* Кнопка "Равно" (=) — зелёная */
+button[data-action="equals"] {
+  background-color: #5cb85c;
+}
+button[data-action="equals"]:hover {
+  background-color: #449d44;
+}
+
+/* 10. Кнопка ноль — шире остальных */
+.zero {
+  grid-column: span 2; /* Занимает 2 колонки в сетке */
+}
