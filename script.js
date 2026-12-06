@@ -1,6 +1,7 @@
 // 1. Находим элементы на странице
 const display = document.getElementById('display');
 const buttonsContainer = document.querySelector('.buttons');
+const historyDisplay = document.getElementById('history');
 
 // 2. Переменные-состояния (память калькулятора)
 let currentInput = '0';         // Что сейчас на экране
@@ -48,6 +49,8 @@ function handleOperator(op) {
   previousInput = currentInput;
   currentOperator = op;
   shouldResetDisplay = true;
+
+  historyDisplay.textContent = `${previousInput} ${currentOperator}`;
 }
 
 // 7. Очистка (C)
@@ -56,6 +59,7 @@ function clear() {
   previousInput = '';
   currentOperator = null;
   shouldResetDisplay = false;
+  historyDisplay.textContent = '';
   updateDisplay();
 }
 
@@ -88,6 +92,8 @@ function calculate() {
     default: return;
   }
 
+    // Записываем в историю, что мы посчитали
+  historyDisplay.textContent = `${prev} ${currentOperator} ${current} =`;
   currentInput = String(Math.round(result * 1e10) / 1e10);
   currentOperator = null;
   shouldResetDisplay = true;
