@@ -119,3 +119,44 @@ buttonsContainer.addEventListener('click', (event) => {
     case 'delete': deleteLast(); break;
   }
 });
+// 12. Обработка нажатий на клавиатуре (УЛУЧШЕННАЯ ВЕРСИЯ)
+document.addEventListener('keydown', (event) => {
+  const key = event.key;
+  const code = event.code; // <--- НОВАЯ ПЕРЕМЕННАЯ (физическая клавиша)
+
+  // 1. Цифры (от 0 до 9)
+  if (key >= '0' && key <= '9') {
+    inputDigit(key);
+  } 
+  // 2. Точка или запятая
+  else if (key === '.' || key === ',') {
+    inputDecimal();
+  } 
+  // 3. ОПЕРАТОРЫ
+  else if (
+    key === '+' || key === '-' || key === '*' || key === '/' || // Английская раскладка / нампад
+    code === 'Equal' || code === 'Minus' || code === 'Slash' || // Физические клавиши верхнего ряда
+    code === 'NumpadAdd' || code === 'NumpadSubtract' || code === 'NumpadMultiply' || code === 'NumpadDivide' // Нампад
+  ) {
+    // Чтобы не было бага (когда нажимаем Equal без Shift, приходит '='), конвертируем:
+    let op = key;
+    if (code === 'Equal') op = '+';
+    if (code === 'Minus') op = '-';
+    if (code === 'Slash') op = '/';
+    
+    handleOperator(op);
+  } 
+  // 4. Enter или равно
+  else if (key === 'Enter' || key === '=') {
+    event.preventDefault();
+    handleEquals();
+  } 
+  // 5. Backspace (удалить)
+  else if (key === 'Backspace') {
+    deleteLast();
+  } 
+  // 6. Escape (сброс)
+  else if (key === 'Escape') {
+    clear();
+  }
+});
