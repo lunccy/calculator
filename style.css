@@ -163,7 +163,7 @@ button[data-action="equals"]:hover {
 
 /* Стиль кнопки смены темы */
 .theme-toggle {
-  position: absolute;
+  position: fixed;
   top: 20px;
   right: 20px;
   width: 50px;
