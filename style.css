@@ -65,8 +65,8 @@ body {
 /* 5. Сетка кнопок */
 .buttons {
   display: grid;               /* Включаем CSS Grid */
-  grid-template-columns: repeat(4, 1fr); /* 4 колонки, каждая 1 доля (равные) */
-  gap: 10px;                   /* Расстояние между кнопками */
+  grid-template-columns: repeat(5, 1fr); /* 4 колонки, каждая 1 доля (равные) */
+  gap: 8px;                   /* Расстояние между кнопками */
 }
 
 /* 6. Общий вид всех кнопок */
@@ -180,4 +180,22 @@ button[data-action="equals"]:hover {
 
 .theme-toggle:hover {
   background-color: var(--bg-btn-hover);
+}
+/* Стиль для научных кнопок */
+button[data-action="sqrt"],
+button[data-action="square"],
+button[data-action="percent"] {
+  background-color: #5bc0de; /* Приятный голубой цвет */
+  color: #ffffff;
+}
+
+button[data-action="sqrt"]:hover,
+button[data-action="square"]:hover,
+button[data-action="percent"]:hover {
+  background-color: #31b0d5; /* Темнее при наведении */
+}
+
+/* Кнопка равно теперь занимает 5-ю колонку и 2 строки */
+.equals-btn {
+  grid-column: span 2 !important; /* Принудительно растягиваем на 2 колонки */
 }

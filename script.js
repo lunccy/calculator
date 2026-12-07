@@ -71,6 +71,34 @@ function deleteLast() {
   updateDisplay();
 }
 
+// 8.1. Вычисление квадратного корня
+function calculateSqrt() {
+  const current = parseFloat(currentInput);
+  if (current < 0) {
+    currentInput = 'Ошибка'; // Корень из отрицательного числа не существует
+  } else {
+    currentInput = String(Math.sqrt(current));
+  }
+  shouldResetDisplay = true;
+  updateDisplay();
+}
+
+// 8.2. Возведение в квадрат
+function calculateSquare() {
+  const current = parseFloat(currentInput);
+  currentInput = String(current * current);
+  shouldResetDisplay = true;
+  updateDisplay();
+}
+
+// 8.3. Вычисление процента
+function calculatePercent() {
+  const current = parseFloat(currentInput);
+  currentInput = String(current / 100); // Делим на 100
+  shouldResetDisplay = true;
+  updateDisplay();
+}
+
 // 9. Сама математика
 function calculate() {
   const prev = parseFloat(previousInput);
@@ -123,6 +151,9 @@ buttonsContainer.addEventListener('click', (event) => {
     case 'equals': handleEquals(); break;
     case 'clear': clear(); break;
     case 'delete': deleteLast(); break;
+    case 'sqrt': calculateSqrt(); break;
+    case 'square': calculateSquare(); break;
+    case 'percent': calculatePercent(); break;
   }
 });
 // 12. Обработка нажатий на клавиатуре (УЛУЧШЕННАЯ ВЕРСИЯ)
@@ -164,6 +195,10 @@ document.addEventListener('keydown', (event) => {
   // 6. Escape (сброс)
   else if (key === 'Escape') {
     clear();
+  }
+  
+  else if (key === '%') {
+    calculatePercent();
   }
 });
 // 13. Смена темы

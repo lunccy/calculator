@@ -11,27 +11,35 @@
   <div class="calculator">
     <div id="history" class="history"></div>
     <input type="text" id="display" class="display" value="0" readonly>
-    <div class="buttons">
+            <div class="buttons">
+      <!-- 1 ряд: Научные и очистка -->
+      <button data-action="sqrt">√</button>
+      <button data-action="square">x²</button>
+      <button data-action="percent">%</button>
       <button data-action="clear">C</button>
       <button data-action="delete">⌫</button>
-      <button data-action="operator" data-value="/">÷</button>
-      <button data-action="operator" data-value="*">×</button>
 
+      <!-- 2 ряд: Операторы и цифры 7-9 -->
       <button data-action="digit" data-value="7">7</button>
       <button data-action="digit" data-value="8">8</button>
       <button data-action="digit" data-value="9">9</button>
-      <button data-action="operator" data-value="-">−</button>
+      <button data-action="operator" data-value="/">÷</button>
+      <button data-action="operator" data-value="*">×</button>
 
+      <!-- 3 ряд: Оператор - и цифры 4-6, плюс в конце -->
       <button data-action="digit" data-value="4">4</button>
       <button data-action="digit" data-value="5">5</button>
       <button data-action="digit" data-value="6">6</button>
       <button data-action="operator" data-value="+">+</button>
+      <button data-action="operator" data-value="-">−</button>
 
+      <!-- 4 ряд: Цифры 1-3 и равно (занимает 2 колонки) -->
       <button data-action="digit" data-value="1">1</button>
       <button data-action="digit" data-value="2">2</button>
       <button data-action="digit" data-value="3">3</button>
-      <button data-action="equals">=</button>
+      <button data-action="equals" class="equals-btn">=</button>
 
+      <!-- 5 ряд: Ноль (занимает 2 колонки) и точка -->
       <button data-action="digit" data-value="0" class="zero">0</button>
       <button data-action="decimal">.</button>
     </div>
