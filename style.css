@@ -199,3 +199,8 @@ button[data-action="percent"]:hover {
 .equals-btn {
   grid-column: span 2 !important; /* Принудительно растягиваем на 2 колонки */
 }
+
+/* Белый текст на дисплее в светлой теме */
+.light-theme .display {
+  color: #ffffff !important;
+}
