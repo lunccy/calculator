@@ -166,3 +166,29 @@ document.addEventListener('keydown', (event) => {
     clear();
   }
 });
+// 13. Смена темы
+const themeToggleBtn = document.getElementById('theme-toggle');
+
+// Проверяем, сохранена ли тема в памяти браузера
+const currentTheme = localStorage.getItem('theme');
+
+// Если тема была светлая — включаем её при загрузке
+if (currentTheme === 'light') {
+  document.body.classList.add('light-theme');
+  themeToggleBtn.textContent = '☀️';
+}
+
+// Обработка клика по кнопке
+themeToggleBtn.addEventListener('click', () => {
+  // Переключаем класс на теле страницы
+  document.body.classList.toggle('light-theme');
+  
+  // Меняем иконку и сохраняем выбор
+  if (document.body.classList.contains('light-theme')) {
+    themeToggleBtn.textContent = '☀️';
+    localStorage.setItem('theme', 'light');
+  } else {
+    themeToggleBtn.textContent = '🌙';
+    localStorage.setItem('theme', 'dark');
+  }
+});
